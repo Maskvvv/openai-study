@@ -24,6 +24,7 @@ prompt_transform = ChatPromptTemplate.from_template(
 # --- 用 LCEL 构建链 ---
 # StrOutputParser() 将 LLM 消息输出转为字符串
 extraction_chain = prompt_extract | llm | StrOutputParser()
+print(f"提取链: {extraction_chain}")
 
 # 全链将提取链的输出作为 'specifications' 变量传递给转换提示
 full_chain = (
@@ -32,7 +33,8 @@ full_chain = (
   | llm
   | StrOutputParser()
 )
-
+print(f"全链: {full_chain}")
+print(f"全链: {type(full_chain)}")
 # --- 运行链 ---
 input_text = "新款笔记本配备 3.5GHz 八核处理器、16GB 内存和 1TB NVMe SSD。"
 
